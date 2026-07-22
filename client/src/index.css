@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background: #eee;
+    margin: 0;
+    height: 100%;
+}
+
+input {
+    outline: none;
+}
+
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.message_body {
+    display: flex;
+    flex-direction: column;
+    max-width: 60%;
+    margin: 5px 0;
+
+}
+
+.message_text {
+    border-radius: 15px;
+    padding: 12px 55px 12px 17px;
+    margin: 5px 0;
+    width: fit-content;
+    position: relative;
+}
+
+.message_timestamp {
+    position: absolute;
+    font-size: 12px;
+    padding-left: 10px;
+    opacity: 0.8;
+    bottom: 8px;
+    right: 15px;
+}
+
+.message-left {
+    justify-content: start;
+
+    .message_header {
+        padding-left: 9px;
+    }
+
+    .message_text {
+        background-color: #E1E1E1;
+    }
+}
+
+.message-right {
+    align-items: self-end;
+    margin-left: auto;
+    text-align: right;
+
+    .message_header {
+        padding-right: 9px;
+    }
+
+    .message_text {
+        background-color: #8774E1;
+        color: #fff;
+    }
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+*::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    transition: all .3s;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
