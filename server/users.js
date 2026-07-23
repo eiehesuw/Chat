@@ -34,4 +34,27 @@ const removeUser = (user) => {
     return found;
 };
 
-module.exports = { addUser, findUser, getRoomUsers, removeUser }
+const getRooms = () => {
+    return users.reduce((rooms, user) => {
+        const existingRoom = rooms.find(
+            (room) => room.name.toLowerCase() === user.room.toLowerCase()
+        );
+
+        if (existingRoom) {
+            existingRoom.users.push(user);
+            existingRoom.usersCount = existingRoom.users.length;
+
+            return rooms;
+        }
+
+        rooms.push({
+            name: user.room,
+            users: [user],
+            usersCount: 1
+        });
+
+        return rooms;
+    }, []);
+};
+
+module.exports = { addUser, findUser, getRoomUsers, removeUser, getRooms }

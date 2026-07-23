@@ -3,7 +3,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const cors = require("cors");
 const route = require("./route.js");
-const { addUser, findUser, getRoomUsers, removeUser } = require("./users.js");
+const { addUser, findUser, getRoomUsers, removeUser, getRooms } = require("./users.js");
 
 const app = express();
 
@@ -22,33 +22,56 @@ const io = new Server(server, {
 
 io.on("connection", (socket) => {
     socket.on("join", ({ name, room }) => {
-        let userMesage;
+        let userMessage;
 
         socket.join(room);
 
         const { user, isExist } = addUser({ name, room });
 
-        userMesage = isExist ? `${user.name} here you go again` : `Welcome to the chat ${user.name}`;
+        userMessage = isExist
+            ? `${user.name} here you go again`
+            : `Welcome to the chat ${user.name}`;
 
-        const timestamp = new Date().getTime(); 
+        const timestamp = new Date().getTime();
 
         socket.emit("message", {
-            data: { user: { name: "Admin" }, message: userMesage, timestamp }, 
+            data: {
+                user: { name: "Admin" },
+                message: userMessage,
+                timestamp
+            }
         });
 
         socket.broadcast.to(user.room).emit("message", {
-            data: { user: { name: "Admin" }, message: `${user.name} has joined!`, timestamp },
+            data: {
+                user: { name: "Admin" },
+                message: `${user.name} has joined!`,
+                timestamp
+            }
         });
 
-        io.to(user.room).emit('room', {
-            data: { room: user.room, users: getRoomUsers(user.room) }
+        io.to(user.room).emit("room", {
+            data: {
+                room: user.room,
+                users: getRoomUsers(user.room)
+            }
+        });
+
+        io.emit("roomsUpdate", {
+            data: getRooms()
+        });
+    });
+
+    socket.on("getRooms", () => {
+        socket.emit("roomsUpdate", {
+            data: getRooms()
         });
     });
 
     socket.on("sendMessage", ({ message, params }) => {
         const user = findUser(params);
         if (user) {
-            const timestamp = new Date().getTime(); 
+            const timestamp = new Date().getTime();
             io.to(user.room).emit("message", {
                 data: { user, message, timestamp },
             });
@@ -59,15 +82,26 @@ io.on("connection", (socket) => {
         const user = removeUser(params);
 
         if (user) {
-            const { room, name } = user
-            const timestamp = new Date().getTime(); 
+            const { room, name } = user;
+            const timestamp = new Date().getTime();
 
             io.to(room).emit("message", {
-                data: { user: { name: "Admin" }, message: `${name} has left`, timestamp }
+                data: {
+                    user: { name: "Admin" },
+                    message: `${name} has left`,
+                    timestamp
+                }
             });
 
-            io.to(room).emit('room', {
-                data: { users: getRoomUsers(room) }
+            io.to(room).emit("room", {
+                data: {
+                    room,
+                    users: getRoomUsers(room)
+                }
+            });
+
+            io.emit("roomsUpdate", {
+                data: getRooms()
             });
         }
     });

@@ -55,8 +55,6 @@ const Chat = () => {
         navigate('/');
     };
 
-    console.log(params);
-    
     return (
         <div className='container mx-auto py-4 flex flex-col h-screen'>
             <div className='flex justify-between items-center py-4'>
@@ -80,7 +78,7 @@ const Chat = () => {
                     />
                 </div>
                 <div className='emojies cursor-pointer relative'>
-                    <img src={icon} alt="icon" onClick={() => setOpen(!isOpen)}/>
+                    <img src={icon} alt="icon" onClick={() => setOpen(!isOpen)} />
                     {isOpen && (
                         <div className='absolute bottom-[50px] right-0'>
                             <EmojiPicker onEmojiClick={emojiClick} />
@@ -88,7 +86,7 @@ const Chat = () => {
                     )}
                 </div>
                 <div>
-                    <input 
+                    <input
                         className="cursor-pointer"
                         type="submit"
                         value="Send"
